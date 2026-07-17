@@ -1,8 +1,8 @@
-# Universal AI Terminal Notify
+# CLI - Task Completion Sound
 
-Universal AI Terminal Notify is a small cross-platform GUI tool that adds completion sounds to AI coding tools and terminal workflows.
+CLI - Task Completion Sound is a small cross-platform GUI tool that adds completion sounds to AI coding tools and terminal workflows.
 
-It started as a Codex notification helper, then grew into a general utility for:
+It started as a Codex notification helper and grew into a general utility for:
 
 - Codex session notifications
 - Windows PowerShell long-running command notifications
@@ -28,17 +28,17 @@ Prebuilt packages are in [`dist/`](./dist):
 3. Double-click `UniversalNotifyGUI.exe`.
 4. Choose a short audio file.
 5. Select the targets you want to configure.
-6. Click `一鍵安裝 / 更新`.
+6. Click `Install / Update`.
 
 ### macOS
 
 1. Download `universal-ai-terminal-notify-mac-app.tar.gz`.
 2. Extract it.
 3. Double-click `Universal Notify GUI.app`.
-4. If macOS blocks the app, right-click the app and choose `Open`.
+4. If macOS blocks the app, right-click it and choose `Open`.
 5. Choose a short audio file.
 6. Select the targets you want to configure.
-7. Click `一鍵安裝 / 更新`.
+7. Click `Install / Update`.
 
 The macOS app bundle uses the local system `python3` to run the GUI.
 
@@ -95,15 +95,25 @@ macOS:
 
 Before modifying a file, the app creates a timestamped backup.
 
-## Uninstall
+## Remove Settings
 
 Open the app and click:
 
 ```text
-一鍵移除本工具設定
+Remove Settings
 ```
 
 This removes only the settings added by this tool and keeps unrelated user settings.
+
+## v2 UI Direction
+
+Version 2 refreshes the GUI with:
+
+- A cleaner two-column layout
+- Clear step-by-step setup panels
+- More professional spacing, typography, and status display
+- Stable English UI text to avoid cross-platform encoding issues
+- Clear guidance that completion sounds should be short, ideally 1-3 seconds
 
 ## Privacy
 
@@ -123,7 +133,7 @@ On macOS, use:
 python3 src/universal_notify_gui.py
 ```
 
-Windows executable builds were produced with PyInstaller:
+Windows executable builds are produced with PyInstaller:
 
 ```powershell
 python -m PyInstaller --noconfirm --clean --onefile --windowed --name UniversalNotifyGUI src\universal_notify_gui.py

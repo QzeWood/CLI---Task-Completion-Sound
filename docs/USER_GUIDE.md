@@ -1,84 +1,101 @@
-# 使用指南
+# User Guide
 
-這個工具是「AI 工具 / 終端機完成提示音設定器」。你可以選擇一個音效，讓 Codex、PowerShell、Bash、Zsh 或任意命令在完成時播放提示音。
+CLI - Task Completion Sound is a GUI tool for adding completion sounds to AI coding tools and terminal workflows.
 
-## 適合誰使用
+## Who It Is For
 
-- 常常讓 Codex 跑任務，想知道它什麼時候停下來的人。
-- 常常執行 build、test、data processing、AI agent 等長任務的人。
-- 不想手動改 shell 設定檔的人。
+- People who run Codex tasks and want to know when the session stops.
+- People who run long builds, tests, data jobs, or AI agent workflows.
+- People who want terminal completion sounds without manually editing shell config files.
 
-## 建議音效
+## Recommended Audio
 
-建議使用 1-3 秒的短音效。
+Use a short sound, ideally 1-3 seconds.
 
-不建議使用太長的音樂，因為任務完成時會播放，太長會打斷工作節奏。
+Avoid full songs or long music clips. Completion sounds may play often, and long audio quickly becomes disruptive.
 
-## GUI 選項說明
+## Setup Flow
 
-### Codex
+1. Open the app.
+2. Click `Browse`.
+3. Choose an audio file such as mp3, wav, m4a, aac, aiff, or flac.
+4. Select the targets you want to configure.
+5. If you enable terminal long-task notifications, choose a duration threshold. 30 seconds is a good default.
+6. Click `Install / Update`.
 
-設定 `~/.codex/hooks.json`。
+## Targets
 
-啟用後，Codex 在以下事件會播放提示音：
+### Codex Hooks
+
+This edits:
+
+```text
+~/.codex/hooks.json
+```
+
+Codex notifications are added for:
 
 - `Stop`
 - `PermissionRequest`
 
-### 終端機長任務
+### Terminal Long Tasks
 
-讓 shell 指令執行超過門檻秒數才播放提示音。
+This plays a sound only when a command runs longer than your threshold.
 
-預設建議 30 秒，避免 `cd`、`ls` 這類短命令一直播放。
+Windows edits the PowerShell profile:
 
-Windows 會設定 PowerShell profile。
+```text
+%USERPROFILE%\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1
+```
 
-macOS 會設定：
+macOS edits:
 
 ```text
 ~/.bashrc
 ~/.zshrc
 ```
 
+Restart the terminal after changing shell settings.
+
 ### notify-run
 
-產生一個手動 wrapper。
+This creates a manual wrapper for any command.
 
-Windows 範例：
+Windows example:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "$HOME\.codex\notify\notify-run.ps1" npm run build
 ```
 
-macOS 範例：
+macOS example:
 
 ```bash
 ~/.codex/notify/notify-run npm run build
 ```
 
-## 一鍵移除
+## Remove Settings
 
-點「一鍵移除本工具設定」會移除：
+Click `Remove Settings` to remove:
 
-- 本工具加入的 Codex hooks
-- 本工具加入到 shell 設定檔的 marker block
+- Codex hooks managed by this app
+- Shell config blocks managed by this app
 
-其他非本工具加入的設定會保留。
+Other user settings are kept. The app creates backups before changing existing files.
 
-## 常見問題
+## Common Questions
 
-### Windows 跳出 SmartScreen 怎麼辦？
+### Windows SmartScreen appears. What should I do?
 
-這個 exe 是本機用 PyInstaller 打包的，沒有程式碼簽章。若 SmartScreen 提示未知發行者，可以選「其他資訊」再選「仍要執行」。
+The Windows executable is built locally with PyInstaller and is not code-signed. If SmartScreen appears, choose `More info`, then `Run anyway`.
 
-### macOS 打不開 app 怎麼辦？
+### macOS blocks the app. What should I do?
 
-在 Finder 中對 app 按右鍵，選「打開」，再確認一次。
+Right-click the app in Finder, choose `Open`, then confirm.
 
-### 設定後終端機沒有聲音？
+### I installed terminal notifications but nothing plays.
 
-重開終端機。Shell 設定檔通常要新開 session 才會生效。
+Restart the terminal. Shell configuration changes usually apply to new sessions.
 
-### 可以用完整歌曲嗎？
+### Can I use a full song?
 
-可以，但不建議。短音效更適合完成提示。
+You can, but it is not recommended. Short sounds are better for completion alerts.

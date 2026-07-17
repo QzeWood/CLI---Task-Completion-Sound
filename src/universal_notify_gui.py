@@ -9,10 +9,11 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 
-APP_NAME = "Universal AI Terminal Notify"
+APP_NAME = "CLI - Task Completion Sound"
+APP_VERSION = "2.0.0"
 CODEX_EVENTS = ("Stop", "PermissionRequest")
-MARKER_BEGIN = "# >>> universal-ai-terminal-notify >>>"
-MARKER_END = "# <<< universal-ai-terminal-notify <<<"
+MARKER_BEGIN = "# >>> cli-task-completion-sound >>>"
+MARKER_END = "# <<< cli-task-completion-sound <<<"
 SUPPORTED_AUDIO = (
     ("Audio files", "*.mp3 *.wav *.m4a *.aac *.aiff *.aif *.flac"),
     ("All files", "*.*"),
@@ -189,7 +190,7 @@ def write_runtime_files(sound_source: Path | None = None) -> Path | None:
     sound = None
     if sound_source:
         if not sound_source.exists() or not sound_source.is_file():
-            raise RuntimeError("請選擇存在的音訊檔。")
+            raise RuntimeError("Please choose an existing audio file.")
         sound = managed_sound_path(sound_source)
         for old_sound in notify_dir().glob("notify-sound.*"):
             if old_sound != sound:
@@ -205,7 +206,7 @@ def write_runtime_files(sound_source: Path | None = None) -> Path | None:
         player_script_path().chmod(0o755)
         notify_run_path().chmod(0o755)
     else:
-        raise RuntimeError("目前只支援 Windows 和 macOS。")
+        raise RuntimeError("Only Windows and macOS are currently supported.")
     return sound
 
 
@@ -221,12 +222,12 @@ def load_codex_hooks() -> dict:
     try:
         data = json.loads(path.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError as exc:
-        raise RuntimeError(f"hooks.json 不是有效 JSON：{exc}") from exc
+        raise RuntimeError(f"hooks.json is not valid JSON: {exc}") from exc
     if not isinstance(data, dict):
-        raise RuntimeError("hooks.json 內容不是 JSON object。")
+        raise RuntimeError("hooks.json must contain a JSON object.")
     data.setdefault("hooks", {})
     if not isinstance(data["hooks"], dict):
-        raise RuntimeError("hooks.json 的 hooks 欄位不是 JSON object。")
+        raise RuntimeError("hooks.json field 'hooks' must be a JSON object.")
     return data
 
 
@@ -292,7 +293,7 @@ def add_codex_hooks(sound: Path, replace_existing: bool) -> Path | None:
     for event in CODEX_EVENTS:
         groups = hooks.setdefault(event, [])
         if not isinstance(groups, list):
-            raise RuntimeError(f"hooks.{event} 不是 array，請先手動檢查 hooks.json。")
+            raise RuntimeError(f"hooks.{event} must be an array. Please inspect hooks.json manually.")
         if not any(
             isinstance(group, dict)
             and any(isinstance(hook, dict) and hook.get("command") == command for hook in group.get("hooks", []))
@@ -351,19 +352,19 @@ def powershell_block(threshold: int) -> str:
     player = str(player_script_path())
     return f'''
 {MARKER_BEGIN}
-$global:UniversalNotifyLastPrompt = Get-Date
-$global:UniversalNotifyThresholdSeconds = {threshold}
-$global:UniversalNotifyPlayer = "{player}"
+$global:CliCompletionSoundLastPrompt = Get-Date
+$global:CliCompletionSoundThresholdSeconds = {threshold}
+$global:CliCompletionSoundPlayer = "{player}"
 function global:prompt {{
     $now = Get-Date
-    $elapsed = ($now - $global:UniversalNotifyLastPrompt).TotalSeconds
-    if ($elapsed -ge $global:UniversalNotifyThresholdSeconds) {{
+    $elapsed = ($now - $global:CliCompletionSoundLastPrompt).TotalSeconds
+    if ($elapsed -ge $global:CliCompletionSoundThresholdSeconds) {{
         $sound = Get-ChildItem -LiteralPath "$HOME\\.codex\\notify" -Filter "notify-sound.*" -ErrorAction SilentlyContinue | Select-Object -First 1
         if ($sound) {{
-            powershell -NoProfile -ExecutionPolicy Bypass -Sta -File $global:UniversalNotifyPlayer $sound.FullName | Out-Null
+            powershell -NoProfile -ExecutionPolicy Bypass -Sta -File $global:CliCompletionSoundPlayer $sound.FullName | Out-Null
         }}
     }}
-    $global:UniversalNotifyLastPrompt = Get-Date
+    $global:CliCompletionSoundLastPrompt = Get-Date
     "PS $($executionContext.SessionState.Path.CurrentLocation)$('>' * ($nestedPromptLevel + 1)) "
 }}
 {MARKER_END}
@@ -374,24 +375,24 @@ def bash_block(threshold: int) -> str:
     player = quote_posix(player_script_path())
     return f'''
 {MARKER_BEGIN}
-__universal_notify_threshold={threshold}
-__universal_notify_started=$SECONDS
-__universal_notify_precmd() {{
+__cli_completion_sound_threshold={threshold}
+__cli_completion_sound_started=$SECONDS
+__cli_completion_sound_precmd() {{
   local exit_code=$?
   local now=$SECONDS
-  local elapsed=$((now - __universal_notify_started))
-  if [ "$elapsed" -ge "$__universal_notify_threshold" ]; then
+  local elapsed=$((now - __cli_completion_sound_started))
+  if [ "$elapsed" -ge "$__cli_completion_sound_threshold" ]; then
     local sound
     sound="$(find "$HOME/.codex/notify" -maxdepth 1 -type f -name 'notify-sound.*' 2>/dev/null | head -n 1)"
     if [ -n "$sound" ]; then {player} "$sound"; fi
   fi
-  __universal_notify_started=$SECONDS
+  __cli_completion_sound_started=$SECONDS
   return "$exit_code"
 }}
 case "$PROMPT_COMMAND" in
-  *__universal_notify_precmd*) ;;
-  "") PROMPT_COMMAND="__universal_notify_precmd" ;;
-  *) PROMPT_COMMAND="__universal_notify_precmd;$PROMPT_COMMAND" ;;
+  *__cli_completion_sound_precmd*) ;;
+  "") PROMPT_COMMAND="__cli_completion_sound_precmd" ;;
+  *) PROMPT_COMMAND="__cli_completion_sound_precmd;$PROMPT_COMMAND" ;;
 esac
 {MARKER_END}
 '''
@@ -402,21 +403,21 @@ def zsh_block(threshold: int) -> str:
     return f'''
 {MARKER_BEGIN}
 autoload -Uz add-zsh-hook
-__universal_notify_threshold={threshold}
-__universal_notify_started=$SECONDS
-__universal_notify_preexec() {{
-  __universal_notify_started=$SECONDS
+__cli_completion_sound_threshold={threshold}
+__cli_completion_sound_started=$SECONDS
+__cli_completion_sound_preexec() {{
+  __cli_completion_sound_started=$SECONDS
 }}
-__universal_notify_precmd() {{
-  local elapsed=$((SECONDS - __universal_notify_started))
-  if [ "$elapsed" -ge "$__universal_notify_threshold" ]; then
+__cli_completion_sound_precmd() {{
+  local elapsed=$((SECONDS - __cli_completion_sound_started))
+  if [ "$elapsed" -ge "$__cli_completion_sound_threshold" ]; then
     local sound
     sound="$(find "$HOME/.codex/notify" -maxdepth 1 -type f -name 'notify-sound.*' 2>/dev/null | head -n 1)"
     if [ -n "$sound" ]; then {player} "$sound"; fi
   fi
 }}
-add-zsh-hook preexec __universal_notify_preexec
-add-zsh-hook precmd __universal_notify_precmd
+add-zsh-hook preexec __cli_completion_sound_preexec
+add-zsh-hook precmd __cli_completion_sound_precmd
 {MARKER_END}
 '''
 
@@ -464,7 +465,7 @@ def uninstall_all(remove_sound: bool = False) -> list[Path | None]:
 def test_sound() -> None:
     sound = current_sound()
     if not sound:
-        raise RuntimeError("尚未安裝通知音，請先選擇音檔並安裝。")
+        raise RuntimeError("No notification sound is installed yet. Choose an audio file and install first.")
     if is_windows():
         subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Sta",
                           "-File", str(player_script_path()), str(sound)])
@@ -476,61 +477,155 @@ class App(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title(APP_NAME)
-        self.geometry("760x600")
-        self.minsize(700, 560)
+        self.geometry("900x640")
+        self.minsize(820, 600)
+
         self.selected_file = tk.StringVar()
-        self.status = tk.StringVar(value=f"偵測到系統：{os_label()}")
+        self.status = tk.StringVar(value=f"Ready - detected {os_label()}")
         self.codex_var = tk.BooleanVar(value=True)
         self.terminal_var = tk.BooleanVar(value=False)
         self.wrapper_var = tk.BooleanVar(value=True)
         self.threshold_var = tk.IntVar(value=30)
+
+        self.configure_style()
         self.build_ui()
         self.refresh_status()
 
+    def configure_style(self) -> None:
+        style = ttk.Style(self)
+        try:
+            style.theme_use("clam")
+        except tk.TclError:
+            pass
+
+        self.configure(bg="#f5f7fb")
+        style.configure(".", font=("Segoe UI", 10))
+        style.configure("App.TFrame", background="#f5f7fb")
+        style.configure("Panel.TFrame", background="#ffffff", relief="flat")
+        style.configure("Title.TLabel", background="#f5f7fb", foreground="#101828", font=("Segoe UI", 20, "bold"))
+        style.configure("Subtitle.TLabel", background="#f5f7fb", foreground="#475467", font=("Segoe UI", 10))
+        style.configure("PanelTitle.TLabel", background="#ffffff", foreground="#101828", font=("Segoe UI", 11, "bold"))
+        style.configure("Body.TLabel", background="#ffffff", foreground="#475467", font=("Segoe UI", 9))
+        style.configure("Muted.TLabel", background="#ffffff", foreground="#667085", font=("Segoe UI", 9))
+        style.configure("Primary.TButton", font=("Segoe UI", 10, "bold"), padding=(16, 9))
+        style.configure("Secondary.TButton", padding=(14, 9))
+        style.configure("Danger.TButton", padding=(14, 9))
+        style.configure("TCheckbutton", background="#ffffff", foreground="#344054", font=("Segoe UI", 10))
+        style.configure("TEntry", padding=6)
+        style.configure("TSpinbox", padding=5)
+
     def build_ui(self) -> None:
-        frame = ttk.Frame(self, padding=18)
-        frame.pack(fill="both", expand=True)
+        root = ttk.Frame(self, style="App.TFrame", padding=24)
+        root.pack(fill="both", expand=True)
 
-        ttk.Label(frame, text="通用 AI / 終端機完成提示音設定器", font=("Segoe UI", 16, "bold")).pack(anchor="w")
+        header = ttk.Frame(root, style="App.TFrame")
+        header.pack(fill="x")
+        ttk.Label(header, text="CLI - Task Completion Sound", style="Title.TLabel").pack(anchor="w")
         ttk.Label(
-            frame,
-            text="選一個短音效，勾選要套用的位置，一鍵設定。建議使用 1-3 秒音效，不建議使用太長的音樂，避免每次完成任務都被完整播放打斷。",
-            wraplength=700,
-        ).pack(anchor="w", pady=(8, 14))
+            header,
+            text="Add clean completion sounds to Codex, long-running terminal commands, and manual command wrappers.",
+            style="Subtitle.TLabel",
+        ).pack(anchor="w", pady=(6, 0))
 
-        file_row = ttk.Frame(frame)
+        content = ttk.Frame(root, style="App.TFrame")
+        content.pack(fill="both", expand=True, pady=(20, 0))
+        content.columnconfigure(0, weight=3)
+        content.columnconfigure(1, weight=2)
+        content.rowconfigure(0, weight=1)
+
+        left = ttk.Frame(content, style="App.TFrame")
+        left.grid(row=0, column=0, sticky="nsew", padx=(0, 14))
+
+        right = ttk.Frame(content, style="App.TFrame")
+        right.grid(row=0, column=1, sticky="nsew")
+
+        self.build_setup_panel(left)
+        self.build_options_panel(left)
+        self.build_actions_panel(left)
+        self.build_status_panel(right)
+
+        footer = ttk.Frame(root, style="App.TFrame")
+        footer.pack(fill="x", pady=(14, 0))
+        ttk.Label(footer, textvariable=self.status, style="Subtitle.TLabel").pack(anchor="w")
+
+    def panel(self, parent: ttk.Frame) -> ttk.Frame:
+        panel = ttk.Frame(parent, style="Panel.TFrame", padding=16)
+        panel.pack(fill="x", pady=(0, 14))
+        return panel
+
+    def build_setup_panel(self, parent: ttk.Frame) -> None:
+        panel = self.panel(parent)
+        ttk.Label(panel, text="1. Choose a sound", style="PanelTitle.TLabel").pack(anchor="w")
+        ttk.Label(
+            panel,
+            text="Use a short 1-3 second sound. Long music tracks are not recommended for task completion alerts.",
+            style="Body.TLabel",
+            wraplength=500,
+        ).pack(anchor="w", pady=(4, 12))
+
+        file_row = ttk.Frame(panel, style="Panel.TFrame")
         file_row.pack(fill="x")
         ttk.Entry(file_row, textvariable=self.selected_file).pack(side="left", fill="x", expand=True)
-        ttk.Button(file_row, text="選擇音檔", command=self.choose_file).pack(side="left", padx=(10, 0))
+        ttk.Button(file_row, text="Browse", command=self.choose_file, style="Secondary.TButton").pack(side="left", padx=(10, 0))
 
-        options = ttk.LabelFrame(frame, text="要設定的方向")
-        options.pack(fill="x", pady=14)
-        ttk.Checkbutton(options, text="Codex：Stop / PermissionRequest 時播放", variable=self.codex_var).pack(anchor="w", padx=10, pady=(8, 2))
-        ttk.Checkbutton(options, text="終端機長任務：PowerShell 或 Bash/Zsh 指令超過門檻秒數才播放", variable=self.terminal_var).pack(anchor="w", padx=10, pady=2)
-        ttk.Checkbutton(options, text="notify-run：產生手動包指令工具，用來執行任何命令後播放", variable=self.wrapper_var).pack(anchor="w", padx=10, pady=(2, 8))
+    def build_options_panel(self, parent: ttk.Frame) -> None:
+        panel = self.panel(parent)
+        ttk.Label(panel, text="2. Select targets", style="PanelTitle.TLabel").pack(anchor="w")
 
-        threshold_row = ttk.Frame(frame)
-        threshold_row.pack(fill="x")
-        ttk.Label(threshold_row, text="長任務門檻秒數：").pack(side="left")
-        ttk.Spinbox(threshold_row, from_=5, to=3600, textvariable=self.threshold_var, width=8).pack(side="left")
-        ttk.Label(threshold_row, text="預設 30 秒，避免短命令一直播放。").pack(side="left", padx=(8, 0))
+        ttk.Checkbutton(panel, text="Codex hooks: Stop and PermissionRequest", variable=self.codex_var).pack(anchor="w", pady=(10, 4))
+        ttk.Label(panel, text="Best for AI agent sessions that may finish while you are away.", style="Muted.TLabel").pack(anchor="w", padx=(24, 0))
 
-        actions = ttk.Frame(frame)
-        actions.pack(fill="x", pady=14)
-        ttk.Button(actions, text="一鍵安裝 / 更新", command=self.on_install).pack(side="left")
-        ttk.Button(actions, text="測試播放", command=self.on_test).pack(side="left", padx=8)
-        ttk.Button(actions, text="一鍵移除本工具設定", command=self.on_uninstall).pack(side="left")
+        ttk.Checkbutton(panel, text="Terminal long tasks: PowerShell or Bash/Zsh", variable=self.terminal_var).pack(anchor="w", pady=(12, 4))
+        ttk.Label(panel, text="Only plays after commands exceed the duration threshold.", style="Muted.TLabel").pack(anchor="w", padx=(24, 0))
 
-        info_box = ttk.LabelFrame(frame, text="目前狀態")
-        info_box.pack(fill="both", expand=True)
-        self.info_text = tk.Text(info_box, height=12, wrap="word")
-        self.info_text.pack(fill="both", expand=True, padx=10, pady=10)
+        ttk.Checkbutton(panel, text="notify-run helper for any command", variable=self.wrapper_var).pack(anchor="w", pady=(12, 4))
+        ttk.Label(panel, text="Adds a manual wrapper without changing every terminal command.", style="Muted.TLabel").pack(anchor="w", padx=(24, 0))
+
+        threshold_row = ttk.Frame(panel, style="Panel.TFrame")
+        threshold_row.pack(fill="x", pady=(14, 0))
+        ttk.Label(threshold_row, text="Long-task threshold", style="Body.TLabel").pack(side="left")
+        ttk.Spinbox(threshold_row, from_=5, to=3600, textvariable=self.threshold_var, width=8).pack(side="left", padx=(10, 6))
+        ttk.Label(threshold_row, text="seconds", style="Body.TLabel").pack(side="left")
+
+    def build_actions_panel(self, parent: ttk.Frame) -> None:
+        panel = self.panel(parent)
+        ttk.Label(panel, text="3. Apply changes", style="PanelTitle.TLabel").pack(anchor="w")
+        ttk.Label(
+            panel,
+            text="The app backs up existing config files before editing them. Uninstall removes only this app's managed blocks.",
+            style="Body.TLabel",
+            wraplength=500,
+        ).pack(anchor="w", pady=(4, 12))
+
+        action_row = ttk.Frame(panel, style="Panel.TFrame")
+        action_row.pack(fill="x")
+        ttk.Button(action_row, text="Install / Update", command=self.on_install, style="Primary.TButton").pack(side="left")
+        ttk.Button(action_row, text="Test Sound", command=self.on_test, style="Secondary.TButton").pack(side="left", padx=(10, 0))
+        ttk.Button(action_row, text="Remove Settings", command=self.on_uninstall, style="Danger.TButton").pack(side="left", padx=(10, 0))
+
+    def build_status_panel(self, parent: ttk.Frame) -> None:
+        panel = ttk.Frame(parent, style="Panel.TFrame", padding=16)
+        panel.pack(fill="both", expand=True)
+        ttk.Label(panel, text="Configuration", style="PanelTitle.TLabel").pack(anchor="w")
+        ttk.Label(panel, text=f"Version {APP_VERSION}", style="Muted.TLabel").pack(anchor="w", pady=(2, 10))
+
+        self.info_text = tk.Text(
+            panel,
+            height=20,
+            wrap="word",
+            borderwidth=0,
+            background="#f9fafb",
+            foreground="#344054",
+            insertbackground="#344054",
+            font=("Consolas", 9),
+            padx=10,
+            pady=10,
+        )
+        self.info_text.pack(fill="both", expand=True)
         self.info_text.configure(state="disabled")
 
-        ttk.Label(frame, textvariable=self.status).pack(anchor="w", pady=(10, 0))
-
     def choose_file(self) -> None:
-        path = filedialog.askopenfilename(title="選擇通知音檔", filetypes=SUPPORTED_AUDIO)
+        path = filedialog.askopenfilename(title="Choose notification sound", filetypes=SUPPORTED_AUDIO)
         if path:
             self.selected_file.set(path)
 
@@ -542,35 +637,36 @@ class App(tk.Tk):
 
     def refresh_status(self) -> None:
         lines = [
-            f"系統：{os_label()}",
-            f"通知工具位置：{notify_dir()}",
-            f"目前通知音：{current_sound() or '尚未安裝'}",
-            f"Codex hooks：{hooks_file()}",
+            f"System: {os_label()}",
+            f"Runtime: {notify_dir()}",
+            f"Sound: {current_sound() or 'Not installed'}",
+            f"Codex hooks: {hooks_file()}",
             "",
-            "notify-run 使用方式：",
+            "notify-run:",
         ]
         if is_windows():
             lines.append(f'powershell -ExecutionPolicy Bypass -File "{notify_run_path()}" <command> [args...]')
-            lines.append(f"PowerShell profile：{windows_profile_path()}")
+            lines.append(f"PowerShell profile: {windows_profile_path()}")
         else:
             lines.append(f'{notify_run_path()} <command> [args...]')
-            lines.append(f"Bash 設定：{bashrc_path()}")
-            lines.append(f"Zsh 設定：{zshrc_path()}")
+            lines.append(f"Bash config: {bashrc_path()}")
+            lines.append(f"Zsh config: {zshrc_path()}")
         try:
             existing = find_codex_notify_hooks(load_codex_hooks())
             lines.append("")
-            lines.append("偵測到通知相關 Codex hook：" if existing else "目前沒有偵測到通知相關 Codex hook。")
+            lines.append("Detected Codex notification hooks:" if existing else "No Codex notification hooks detected.")
             lines.extend(f"- {item}" for item in existing)
         except Exception as exc:
-            lines.append(f"讀取 Codex hooks 時發生問題：{exc}")
+            lines.append("")
+            lines.append(f"Could not read Codex hooks: {exc}")
         self.set_info("\n".join(lines))
 
     def on_install(self) -> None:
         if not self.selected_file.get():
-            messagebox.showwarning(APP_NAME, "請先選擇一個音訊檔。")
+            messagebox.showwarning(APP_NAME, "Choose an audio file first.")
             return
         if not (self.codex_var.get() or self.terminal_var.get() or self.wrapper_var.get()):
-            messagebox.showwarning(APP_NAME, "請至少勾選一個要設定的方向。")
+            messagebox.showwarning(APP_NAME, "Select at least one target.")
             return
 
         replace_codex = True
@@ -579,13 +675,13 @@ class App(tk.Tk):
             if self.codex_var.get() and existing:
                 answer = messagebox.askyesnocancel(
                     APP_NAME,
-                    "偵測到原本已經有 Codex 通知相關設定。\n\n"
-                    "選「是」：替換本工具管理的舊 Codex 通知設定，並保留其他 hook。\n"
-                    "選「否」：保留既有設定，另外新增這次的 Codex 通知設定。\n"
-                    "選「取消」：不做任何變更。",
+                    "Existing Codex notification hooks were detected.\n\n"
+                    "Yes: replace this app's managed Codex hooks and keep other hooks.\n"
+                    "No: keep existing hooks and add another notification hook.\n"
+                    "Cancel: make no changes.",
                 )
                 if answer is None:
-                    self.status.set("已取消，沒有變更設定。")
+                    self.status.set("Cancelled - no changes were made.")
                     return
                 replace_codex = bool(answer)
 
@@ -598,44 +694,48 @@ class App(tk.Tk):
                 replace_codex=replace_codex,
             )
             backup_lines = [str(b) for b in backups if b]
-            msg = f"已完成設定。\n\n通知音：{sound}\n通知工具：{notify_dir()}"
+            msg = f"Setup complete.\n\nSound:\n{sound}\n\nRuntime:\n{notify_dir()}"
             if backup_lines:
-                msg += "\n\n已備份：\n" + "\n".join(backup_lines)
+                msg += "\n\nBackups:\n" + "\n".join(backup_lines)
             messagebox.showinfo(APP_NAME, msg)
-            self.status.set("已完成安裝 / 更新。")
+            self.status.set("Install / update complete.")
             self.refresh_status()
         except Exception as exc:
             messagebox.showerror(APP_NAME, str(exc))
-            self.status.set("安裝失敗。")
+            self.status.set("Install failed.")
 
     def on_uninstall(self) -> None:
-        if not messagebox.askyesno(APP_NAME, "確定要一鍵移除本工具加入的 Codex hook 和終端機設定嗎？\n\n其他非本工具加入的設定會保留。"):
+        if not messagebox.askyesno(
+            APP_NAME,
+            "Remove this app's Codex hooks and terminal config blocks?\n\n"
+            "Unrelated user settings will be kept.",
+        ):
             return
         try:
             backups = uninstall_all(remove_sound=False)
             backup_lines = [str(b) for b in backups if b]
-            msg = "已移除本工具加入的 Codex hook 和終端機 marker block。"
+            msg = "Managed Codex hooks and terminal config blocks were removed."
             if backup_lines:
-                msg += "\n\n已備份：\n" + "\n".join(backup_lines)
+                msg += "\n\nBackups:\n" + "\n".join(backup_lines)
             messagebox.showinfo(APP_NAME, msg)
-            self.status.set("已完成一鍵移除。")
+            self.status.set("Managed settings removed.")
             self.refresh_status()
         except Exception as exc:
             messagebox.showerror(APP_NAME, str(exc))
-            self.status.set("移除失敗。")
+            self.status.set("Remove failed.")
 
     def on_test(self) -> None:
         try:
             test_sound()
-            self.status.set("已送出測試播放。")
+            self.status.set("Test playback requested.")
         except Exception as exc:
             messagebox.showerror(APP_NAME, str(exc))
-            self.status.set("測試播放失敗。")
+            self.status.set("Test playback failed.")
 
 
 def main() -> int:
     if not (is_windows() or is_macos()):
-        messagebox.showerror(APP_NAME, "目前只支援 Windows 和 macOS。")
+        messagebox.showerror(APP_NAME, "Only Windows and macOS are currently supported.")
         return 1
     app = App()
     app.mainloop()

@@ -1,5 +1,7 @@
 # Technical Notes
 
+Project name: `CLI - Task Completion Sound`
+
 ## Runtime Directory
 
 The app writes managed runtime files to:
@@ -36,8 +38,8 @@ The hook command points to the managed playback script in `~/.codex/notify/`.
 Shell integration is marker-based. Blocks are wrapped in:
 
 ```text
-# >>> universal-ai-terminal-notify >>>
-# <<< universal-ai-terminal-notify <<<
+# >>> cli-task-completion-sound >>>
+# <<< cli-task-completion-sound <<<
 ```
 
 Uninstall removes only content inside this marker block.
