@@ -13,7 +13,21 @@ The app is designed for non-technical users: choose an audio file, select what y
 
 ## Downloads
 
-Prebuilt packages are in [`dist/`](./dist):
+Versioned release packages are in [`releases/`](./releases):
+
+### v2 Recommended
+
+- Windows: [`cli-task-completion-sound-v2-windows-app.zip`](./releases/v2/cli-task-completion-sound-v2-windows-app.zip)
+- macOS: [`cli-task-completion-sound-v2-mac-app.tar.gz`](./releases/v2/cli-task-completion-sound-v2-mac-app.tar.gz)
+- Source: [`cli-task-completion-sound-v2-source.zip`](./releases/v2/cli-task-completion-sound-v2-source.zip)
+
+### v1 Initial Release
+
+- Windows: [`cli-task-completion-sound-v1-windows-app.zip`](./releases/v1/cli-task-completion-sound-v1-windows-app.zip)
+- macOS: [`cli-task-completion-sound-v1-mac-app.tar.gz`](./releases/v1/cli-task-completion-sound-v1-mac-app.tar.gz)
+- Source: [`cli-task-completion-sound-v1-source.zip`](./releases/v1/cli-task-completion-sound-v1-source.zip)
+
+Legacy unversioned packages are also kept in [`dist/`](./dist):
 
 - Windows: [`universal-ai-terminal-notify-windows-app.zip`](./dist/universal-ai-terminal-notify-windows-app.zip)
 - macOS: [`universal-ai-terminal-notify-mac-app.tar.gz`](./dist/universal-ai-terminal-notify-mac-app.tar.gz)
