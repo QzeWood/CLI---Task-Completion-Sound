@@ -19,6 +19,119 @@ SUPPORTED_AUDIO = (
     ("All files", "*.*"),
 )
 
+TEXT = {
+    "en": {
+        "ready": "Ready - detected {os}",
+        "title": "CLI - Task Completion Sound",
+        "subtitle": "Add clean completion sounds to Codex, long-running terminal commands, and manual command wrappers.",
+        "step1": "1. Choose a sound",
+        "sound_hint": "Use a short 1-3 second sound. Long music tracks are not recommended for task completion alerts.",
+        "browse": "Browse",
+        "step2": "2. Select targets",
+        "codex": "Codex hooks: Stop and PermissionRequest",
+        "codex_hint": "Best for AI agent sessions that may finish while you are away.",
+        "terminal": "Terminal long tasks: PowerShell or Bash/Zsh",
+        "terminal_hint": "Only plays after commands exceed the duration threshold.",
+        "wrapper": "notify-run helper for any command",
+        "wrapper_hint": "Adds a manual wrapper without changing every terminal command.",
+        "threshold": "Long-task threshold",
+        "seconds": "seconds",
+        "step3": "3. Apply changes",
+        "apply_hint": "The app backs up existing config files before editing them. Uninstall removes only this app's managed blocks.",
+        "install": "Install / Update",
+        "test": "Test Sound",
+        "remove": "Remove Settings",
+        "config": "Configuration",
+        "choose_title": "Choose notification sound",
+        "choose_first": "Choose an audio file first.",
+        "select_target": "Select at least one target.",
+        "existing_hooks": (
+            "Existing Codex notification hooks were detected.\n\n"
+            "Yes: replace this app's managed Codex hooks and keep other hooks.\n"
+            "No: keep existing hooks and add another notification hook.\n"
+            "Cancel: make no changes."
+        ),
+        "cancelled": "Cancelled - no changes were made.",
+        "setup_complete": "Setup complete.\n\nSound:\n{sound}\n\nRuntime:\n{runtime}",
+        "backups": "Backups:",
+        "install_done": "Install / update complete.",
+        "install_failed": "Install failed.",
+        "remove_confirm": "Remove this app's Codex hooks and terminal config blocks?\n\nUnrelated user settings will be kept.",
+        "remove_done_msg": "Managed Codex hooks and terminal config blocks were removed.",
+        "remove_done": "Managed settings removed.",
+        "remove_failed": "Remove failed.",
+        "test_requested": "Test playback requested.",
+        "test_failed": "Test playback failed.",
+        "unsupported": "Only Windows and macOS are currently supported.",
+        "status_system": "System",
+        "status_runtime": "Runtime",
+        "status_sound": "Sound",
+        "status_not_installed": "Not installed",
+        "status_codex": "Codex hooks",
+        "status_detected": "Detected Codex notification hooks:",
+        "status_none": "No Codex notification hooks detected.",
+        "status_read_fail": "Could not read Codex hooks: {error}",
+        "ps_profile": "PowerShell profile",
+        "bash_config": "Bash config",
+        "zsh_config": "Zsh config",
+    },
+    "zh": {
+        "ready": "就緒 - 偵測到 {os}",
+        "title": "CLI - Task Completion Sound",
+        "subtitle": "為 Codex、長時間終端機指令與手動包裝命令加入清爽的完成提示音。",
+        "step1": "1. 選擇提示音",
+        "sound_hint": "建議使用 1-3 秒短音效。不建議使用太長的音樂，避免任務完成時被打斷。",
+        "browse": "選擇音檔",
+        "step2": "2. 選擇套用目標",
+        "codex": "Codex hooks：Stop 與 PermissionRequest",
+        "codex_hint": "適合會在背景執行、完成時你可能不在電腦前的 AI agent 任務。",
+        "terminal": "終端機長任務：PowerShell 或 Bash/Zsh",
+        "terminal_hint": "只有指令執行時間超過門檻秒數才會播放。",
+        "wrapper": "notify-run：手動包裝任何命令",
+        "wrapper_hint": "提供手動 wrapper，不會讓每一個終端機指令都播放提示音。",
+        "threshold": "長任務門檻",
+        "seconds": "秒",
+        "step3": "3. 套用設定",
+        "apply_hint": "修改設定前會自動備份。移除時只會移除本工具管理的設定區塊。",
+        "install": "安裝 / 更新",
+        "test": "測試播放",
+        "remove": "移除設定",
+        "config": "目前設定",
+        "choose_title": "選擇提示音檔",
+        "choose_first": "請先選擇一個音訊檔。",
+        "select_target": "請至少選擇一個套用目標。",
+        "existing_hooks": (
+            "偵測到既有 Codex 通知 hook。\n\n"
+            "是：替換本工具管理的 Codex hook，並保留其他 hook。\n"
+            "否：保留既有 hook，另外新增這次的通知 hook。\n"
+            "取消：不做任何變更。"
+        ),
+        "cancelled": "已取消，沒有變更設定。",
+        "setup_complete": "設定完成。\n\n提示音：\n{sound}\n\n工具位置：\n{runtime}",
+        "backups": "備份：",
+        "install_done": "安裝 / 更新完成。",
+        "install_failed": "安裝失敗。",
+        "remove_confirm": "確定要移除本工具加入的 Codex hooks 與終端機設定區塊嗎？\n\n其他使用者設定會保留。",
+        "remove_done_msg": "已移除本工具管理的 Codex hooks 與終端機設定區塊。",
+        "remove_done": "已移除本工具設定。",
+        "remove_failed": "移除失敗。",
+        "test_requested": "已送出測試播放。",
+        "test_failed": "測試播放失敗。",
+        "unsupported": "目前只支援 Windows 與 macOS。",
+        "status_system": "系統",
+        "status_runtime": "工具位置",
+        "status_sound": "提示音",
+        "status_not_installed": "尚未安裝",
+        "status_codex": "Codex hooks",
+        "status_detected": "偵測到 Codex 通知 hooks：",
+        "status_none": "目前沒有偵測到 Codex 通知 hook。",
+        "status_read_fail": "無法讀取 Codex hooks：{error}",
+        "ps_profile": "PowerShell profile",
+        "bash_config": "Bash 設定",
+        "zsh_config": "Zsh 設定",
+    },
+}
+
 
 def is_windows() -> bool:
     return platform.system().lower() == "windows"
@@ -480,14 +593,25 @@ class App(tk.Tk):
         self.geometry("900x640")
         self.minsize(820, 600)
 
+        self.lang = "en"
         self.selected_file = tk.StringVar()
-        self.status = tk.StringVar(value=f"Ready - detected {os_label()}")
+        self.status = tk.StringVar(value=self.t("ready", os=os_label()))
         self.codex_var = tk.BooleanVar(value=True)
         self.terminal_var = tk.BooleanVar(value=False)
         self.wrapper_var = tk.BooleanVar(value=True)
         self.threshold_var = tk.IntVar(value=30)
 
         self.configure_style()
+        self.build_ui()
+        self.refresh_status()
+
+    def t(self, key: str, **kwargs: object) -> str:
+        value = TEXT[self.lang][key]
+        return value.format(**kwargs) if kwargs else value
+
+    def set_language(self, lang: str) -> None:
+        self.lang = lang
+        self.status.set(self.t("ready", os=os_label()))
         self.build_ui()
         self.refresh_status()
 
@@ -515,17 +639,27 @@ class App(tk.Tk):
         style.configure("TSpinbox", padding=5)
 
     def build_ui(self) -> None:
+        for child in self.winfo_children():
+            child.destroy()
+
         root = ttk.Frame(self, style="App.TFrame", padding=24)
         root.pack(fill="both", expand=True)
 
         header = ttk.Frame(root, style="App.TFrame")
         header.pack(fill="x")
-        ttk.Label(header, text="CLI - Task Completion Sound", style="Title.TLabel").pack(anchor="w")
+        header.columnconfigure(0, weight=1)
+        title_area = ttk.Frame(header, style="App.TFrame")
+        title_area.grid(row=0, column=0, sticky="ew")
+        ttk.Label(title_area, text=self.t("title"), style="Title.TLabel").pack(anchor="w")
         ttk.Label(
-            header,
-            text="Add clean completion sounds to Codex, long-running terminal commands, and manual command wrappers.",
+            title_area,
+            text=self.t("subtitle"),
             style="Subtitle.TLabel",
         ).pack(anchor="w", pady=(6, 0))
+        lang_area = ttk.Frame(header, style="App.TFrame")
+        lang_area.grid(row=0, column=1, sticky="ne")
+        ttk.Button(lang_area, text="EN", command=lambda: self.set_language("en"), style="Secondary.TButton").pack(side="left")
+        ttk.Button(lang_area, text="中文", command=lambda: self.set_language("zh"), style="Secondary.TButton").pack(side="left", padx=(6, 0))
 
         content = ttk.Frame(root, style="App.TFrame")
         content.pack(fill="both", expand=True, pady=(20, 0))
@@ -555,10 +689,10 @@ class App(tk.Tk):
 
     def build_setup_panel(self, parent: ttk.Frame) -> None:
         panel = self.panel(parent)
-        ttk.Label(panel, text="1. Choose a sound", style="PanelTitle.TLabel").pack(anchor="w")
+        ttk.Label(panel, text=self.t("step1"), style="PanelTitle.TLabel").pack(anchor="w")
         ttk.Label(
             panel,
-            text="Use a short 1-3 second sound. Long music tracks are not recommended for task completion alerts.",
+            text=self.t("sound_hint"),
             style="Body.TLabel",
             wraplength=500,
         ).pack(anchor="w", pady=(4, 12))
@@ -566,47 +700,47 @@ class App(tk.Tk):
         file_row = ttk.Frame(panel, style="Panel.TFrame")
         file_row.pack(fill="x")
         ttk.Entry(file_row, textvariable=self.selected_file).pack(side="left", fill="x", expand=True)
-        ttk.Button(file_row, text="Browse", command=self.choose_file, style="Secondary.TButton").pack(side="left", padx=(10, 0))
+        ttk.Button(file_row, text=self.t("browse"), command=self.choose_file, style="Secondary.TButton").pack(side="left", padx=(10, 0))
 
     def build_options_panel(self, parent: ttk.Frame) -> None:
         panel = self.panel(parent)
-        ttk.Label(panel, text="2. Select targets", style="PanelTitle.TLabel").pack(anchor="w")
+        ttk.Label(panel, text=self.t("step2"), style="PanelTitle.TLabel").pack(anchor="w")
 
-        ttk.Checkbutton(panel, text="Codex hooks: Stop and PermissionRequest", variable=self.codex_var).pack(anchor="w", pady=(10, 4))
-        ttk.Label(panel, text="Best for AI agent sessions that may finish while you are away.", style="Muted.TLabel").pack(anchor="w", padx=(24, 0))
+        ttk.Checkbutton(panel, text=self.t("codex"), variable=self.codex_var).pack(anchor="w", pady=(10, 4))
+        ttk.Label(panel, text=self.t("codex_hint"), style="Muted.TLabel").pack(anchor="w", padx=(24, 0))
 
-        ttk.Checkbutton(panel, text="Terminal long tasks: PowerShell or Bash/Zsh", variable=self.terminal_var).pack(anchor="w", pady=(12, 4))
-        ttk.Label(panel, text="Only plays after commands exceed the duration threshold.", style="Muted.TLabel").pack(anchor="w", padx=(24, 0))
+        ttk.Checkbutton(panel, text=self.t("terminal"), variable=self.terminal_var).pack(anchor="w", pady=(12, 4))
+        ttk.Label(panel, text=self.t("terminal_hint"), style="Muted.TLabel").pack(anchor="w", padx=(24, 0))
 
-        ttk.Checkbutton(panel, text="notify-run helper for any command", variable=self.wrapper_var).pack(anchor="w", pady=(12, 4))
-        ttk.Label(panel, text="Adds a manual wrapper without changing every terminal command.", style="Muted.TLabel").pack(anchor="w", padx=(24, 0))
+        ttk.Checkbutton(panel, text=self.t("wrapper"), variable=self.wrapper_var).pack(anchor="w", pady=(12, 4))
+        ttk.Label(panel, text=self.t("wrapper_hint"), style="Muted.TLabel").pack(anchor="w", padx=(24, 0))
 
         threshold_row = ttk.Frame(panel, style="Panel.TFrame")
         threshold_row.pack(fill="x", pady=(14, 0))
-        ttk.Label(threshold_row, text="Long-task threshold", style="Body.TLabel").pack(side="left")
+        ttk.Label(threshold_row, text=self.t("threshold"), style="Body.TLabel").pack(side="left")
         ttk.Spinbox(threshold_row, from_=5, to=3600, textvariable=self.threshold_var, width=8).pack(side="left", padx=(10, 6))
-        ttk.Label(threshold_row, text="seconds", style="Body.TLabel").pack(side="left")
+        ttk.Label(threshold_row, text=self.t("seconds"), style="Body.TLabel").pack(side="left")
 
     def build_actions_panel(self, parent: ttk.Frame) -> None:
         panel = self.panel(parent)
-        ttk.Label(panel, text="3. Apply changes", style="PanelTitle.TLabel").pack(anchor="w")
+        ttk.Label(panel, text=self.t("step3"), style="PanelTitle.TLabel").pack(anchor="w")
         ttk.Label(
             panel,
-            text="The app backs up existing config files before editing them. Uninstall removes only this app's managed blocks.",
+            text=self.t("apply_hint"),
             style="Body.TLabel",
             wraplength=500,
         ).pack(anchor="w", pady=(4, 12))
 
         action_row = ttk.Frame(panel, style="Panel.TFrame")
         action_row.pack(fill="x")
-        ttk.Button(action_row, text="Install / Update", command=self.on_install, style="Primary.TButton").pack(side="left")
-        ttk.Button(action_row, text="Test Sound", command=self.on_test, style="Secondary.TButton").pack(side="left", padx=(10, 0))
-        ttk.Button(action_row, text="Remove Settings", command=self.on_uninstall, style="Danger.TButton").pack(side="left", padx=(10, 0))
+        ttk.Button(action_row, text=self.t("install"), command=self.on_install, style="Primary.TButton").pack(side="left")
+        ttk.Button(action_row, text=self.t("test"), command=self.on_test, style="Secondary.TButton").pack(side="left", padx=(10, 0))
+        ttk.Button(action_row, text=self.t("remove"), command=self.on_uninstall, style="Danger.TButton").pack(side="left", padx=(10, 0))
 
     def build_status_panel(self, parent: ttk.Frame) -> None:
         panel = ttk.Frame(parent, style="Panel.TFrame", padding=16)
         panel.pack(fill="both", expand=True)
-        ttk.Label(panel, text="Configuration", style="PanelTitle.TLabel").pack(anchor="w")
+        ttk.Label(panel, text=self.t("config"), style="PanelTitle.TLabel").pack(anchor="w")
         ttk.Label(panel, text=f"Version {APP_VERSION}", style="Muted.TLabel").pack(anchor="w", pady=(2, 10))
 
         self.info_text = tk.Text(
@@ -625,7 +759,7 @@ class App(tk.Tk):
         self.info_text.configure(state="disabled")
 
     def choose_file(self) -> None:
-        path = filedialog.askopenfilename(title="Choose notification sound", filetypes=SUPPORTED_AUDIO)
+        path = filedialog.askopenfilename(title=self.t("choose_title"), filetypes=SUPPORTED_AUDIO)
         if path:
             self.selected_file.set(path)
 
@@ -637,36 +771,36 @@ class App(tk.Tk):
 
     def refresh_status(self) -> None:
         lines = [
-            f"System: {os_label()}",
-            f"Runtime: {notify_dir()}",
-            f"Sound: {current_sound() or 'Not installed'}",
-            f"Codex hooks: {hooks_file()}",
+            f"{self.t('status_system')}: {os_label()}",
+            f"{self.t('status_runtime')}: {notify_dir()}",
+            f"{self.t('status_sound')}: {current_sound() or self.t('status_not_installed')}",
+            f"{self.t('status_codex')}: {hooks_file()}",
             "",
             "notify-run:",
         ]
         if is_windows():
             lines.append(f'powershell -ExecutionPolicy Bypass -File "{notify_run_path()}" <command> [args...]')
-            lines.append(f"PowerShell profile: {windows_profile_path()}")
+            lines.append(f"{self.t('ps_profile')}: {windows_profile_path()}")
         else:
             lines.append(f'{notify_run_path()} <command> [args...]')
-            lines.append(f"Bash config: {bashrc_path()}")
-            lines.append(f"Zsh config: {zshrc_path()}")
+            lines.append(f"{self.t('bash_config')}: {bashrc_path()}")
+            lines.append(f"{self.t('zsh_config')}: {zshrc_path()}")
         try:
             existing = find_codex_notify_hooks(load_codex_hooks())
             lines.append("")
-            lines.append("Detected Codex notification hooks:" if existing else "No Codex notification hooks detected.")
+            lines.append(self.t("status_detected") if existing else self.t("status_none"))
             lines.extend(f"- {item}" for item in existing)
         except Exception as exc:
             lines.append("")
-            lines.append(f"Could not read Codex hooks: {exc}")
+            lines.append(self.t("status_read_fail", error=exc))
         self.set_info("\n".join(lines))
 
     def on_install(self) -> None:
         if not self.selected_file.get():
-            messagebox.showwarning(APP_NAME, "Choose an audio file first.")
+            messagebox.showwarning(APP_NAME, self.t("choose_first"))
             return
         if not (self.codex_var.get() or self.terminal_var.get() or self.wrapper_var.get()):
-            messagebox.showwarning(APP_NAME, "Select at least one target.")
+            messagebox.showwarning(APP_NAME, self.t("select_target"))
             return
 
         replace_codex = True
@@ -675,13 +809,10 @@ class App(tk.Tk):
             if self.codex_var.get() and existing:
                 answer = messagebox.askyesnocancel(
                     APP_NAME,
-                    "Existing Codex notification hooks were detected.\n\n"
-                    "Yes: replace this app's managed Codex hooks and keep other hooks.\n"
-                    "No: keep existing hooks and add another notification hook.\n"
-                    "Cancel: make no changes.",
+                    self.t("existing_hooks"),
                 )
                 if answer is None:
-                    self.status.set("Cancelled - no changes were made.")
+                    self.status.set(self.t("cancelled"))
                     return
                 replace_codex = bool(answer)
 
@@ -694,48 +825,47 @@ class App(tk.Tk):
                 replace_codex=replace_codex,
             )
             backup_lines = [str(b) for b in backups if b]
-            msg = f"Setup complete.\n\nSound:\n{sound}\n\nRuntime:\n{notify_dir()}"
+            msg = self.t("setup_complete", sound=sound, runtime=notify_dir())
             if backup_lines:
-                msg += "\n\nBackups:\n" + "\n".join(backup_lines)
+                msg += "\n\n" + self.t("backups") + "\n" + "\n".join(backup_lines)
             messagebox.showinfo(APP_NAME, msg)
-            self.status.set("Install / update complete.")
+            self.status.set(self.t("install_done"))
             self.refresh_status()
         except Exception as exc:
             messagebox.showerror(APP_NAME, str(exc))
-            self.status.set("Install failed.")
+            self.status.set(self.t("install_failed"))
 
     def on_uninstall(self) -> None:
         if not messagebox.askyesno(
             APP_NAME,
-            "Remove this app's Codex hooks and terminal config blocks?\n\n"
-            "Unrelated user settings will be kept.",
+            self.t("remove_confirm"),
         ):
             return
         try:
             backups = uninstall_all(remove_sound=False)
             backup_lines = [str(b) for b in backups if b]
-            msg = "Managed Codex hooks and terminal config blocks were removed."
+            msg = self.t("remove_done_msg")
             if backup_lines:
-                msg += "\n\nBackups:\n" + "\n".join(backup_lines)
+                msg += "\n\n" + self.t("backups") + "\n" + "\n".join(backup_lines)
             messagebox.showinfo(APP_NAME, msg)
-            self.status.set("Managed settings removed.")
+            self.status.set(self.t("remove_done"))
             self.refresh_status()
         except Exception as exc:
             messagebox.showerror(APP_NAME, str(exc))
-            self.status.set("Remove failed.")
+            self.status.set(self.t("remove_failed"))
 
     def on_test(self) -> None:
         try:
             test_sound()
-            self.status.set("Test playback requested.")
+            self.status.set(self.t("test_requested"))
         except Exception as exc:
             messagebox.showerror(APP_NAME, str(exc))
-            self.status.set("Test playback failed.")
+            self.status.set(self.t("test_failed"))
 
 
 def main() -> int:
     if not (is_windows() or is_macos()):
-        messagebox.showerror(APP_NAME, "Only Windows and macOS are currently supported.")
+        messagebox.showerror(APP_NAME, TEXT["en"]["unsupported"])
         return 1
     app = App()
     app.mainloop()

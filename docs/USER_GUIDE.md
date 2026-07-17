@@ -17,11 +17,12 @@ Avoid full songs or long music clips. Completion sounds may play often, and long
 ## Setup Flow
 
 1. Open the app.
-2. Click `Browse`.
-3. Choose an audio file such as mp3, wav, m4a, aac, aiff, or flac.
-4. Select the targets you want to configure.
-5. If you enable terminal long-task notifications, choose a duration threshold. 30 seconds is a good default.
-6. Click `Install / Update`.
+2. Use the `EN` / `中文` buttons to choose English or Traditional Chinese.
+3. Click `Browse`.
+4. Choose an audio file such as mp3, wav, m4a, aac, aiff, or flac.
+5. Select the targets you want to configure.
+6. If you enable terminal long-task notifications, choose a duration threshold. 30 seconds is a good default.
+7. Click `Install / Update`.
 
 ## Targets
 

@@ -110,9 +110,9 @@ This removes only the settings added by this tool and keeps unrelated user setti
 Version 2 refreshes the GUI with:
 
 - A cleaner two-column layout
+- `EN` / `中文` buttons for English and Traditional Chinese UI
 - Clear step-by-step setup panels
 - More professional spacing, typography, and status display
-- Stable English UI text to avoid cross-platform encoding issues
 - Clear guidance that completion sounds should be short, ideally 1-3 seconds
 
 ## Privacy
